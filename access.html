@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ahpoh | Private access</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#142f43;background:#f5f4ef}
+body{margin:0;display:grid;min-height:100vh;min-height:100svh;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#fffdf7 0,transparent 70%)}
+main{width:min(400px,100%);padding:40px 38px 34px;background:#fff;border:1px solid #e2e3df;box-shadow:0 20px 55px #2033470c,0 3px 9px #20334705;border-radius:22px}
+h1{text-align:center;font:normal 48px/.95 Georgia,serif;letter-spacing:-2.9px;margin:0 0 17px}
+.kind{display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:2.1px;text-transform:uppercase;font-size:10px;color:#576978;font-weight:650;margin-bottom:32px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}
+input,button{font:inherit;border-radius:10px}
+input{display:block;width:100%;height:50px;padding:0 14px;background:#fafbf9;color:#152f44;border:1px solid #cdd5da;font-size:16px}
+input:focus{background:white;border-color:#326593;outline:3px solid #dce8f2}
+.wrap{position:relative}#password{padding-right:52px}
+button{cursor:pointer;border:none;display:flex;align-items:center;justify-content:center}
+button:focus-visible{outline:3px solid #387bad;outline-offset:3px}
+#reveal[hidden]{display:none}#reveal{position:absolute;top:3px;right:4px;width:44px;height:44px;color:#486275;background:none}
+#reveal:hover{background:#e8eff2}
+#reveal[aria-pressed=false] line{display:none}
+#submit{background:#17374e;width:100%;height:51px;font-size:16px;font-weight:600;color:white;gap:10px;margin-top:28px}
+#submit:hover{background:#214d6d}
+#submit:active{background:#0b263a}
+#msg{margin:15px 0 0;color:#884316;font-size:14px;line-height:1.45}
+#msg:empty{display:none}
+@media(max-width:440px){body{padding:14px}main{padding:32px 24px 28px}}
+</style>
+</head>
+<body>
+<main aria-labelledby="brand">
+<h1 id="brand">ahpoh</h1>
+<div class="kind"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Private access</div>
+<form action="/access" method="post">
+<label for="info">Info</label>
+<input name="info" id="info" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" value="@@CODE@@" required>
+<label for="password">Password</label>
+<div class="wrap">
+<input name="password" id="password" type="password" autocomplete="current-password" maxlength="256" required>
+<button type="button" id="reveal" aria-pressed="false" aria-label="Show password" hidden><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg></button>
+</div>
+<p id="msg" role="alert">@@ERROR@@</p>
+<button id="submit">Access <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+</form>
+</main>
+<script>
+const toggle=document.getElementById('reveal'), field=document.getElementById('password');
+toggle.hidden=false;
+toggle.addEventListener('click',()=>{
+  const show=field.type==='password';
+  field.type=show?'text':'password';
+  toggle.setAttribute('aria-pressed',String(show));
+  toggle.setAttribute('aria-label',show?'Hide password':'Show password');
+});
+window.addEventListener('pageshow',()=>{field.value='';});
+</script>
+</body>
+</html>

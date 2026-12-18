@@ -1,0 +1,10 @@
+.env*
+private/
+*.pem
+*.key
+*.log
+node_modules/
+coverage/
+.DS_Store
+*.html
+!access.html
